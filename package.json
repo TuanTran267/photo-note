@@ -1,0 +1,71 @@
+{
+    "name": "@cubicasa/cc-photo-note",
+    "version": "1.1.0",
+    "description": "Vue 3 component for adding interactive annotations to images",
+    "author": "Cubicasa",
+    "license": "UNLICENSED",
+    "main": "./dist/photo-note.umd.js",
+    "module": "./dist/photo-note.es.js",
+    "types": "./src/types/index.d.ts",
+    "style": "./dist/photo-note.css",
+    "exports": {
+        ".": {
+            "import": "./dist/photo-note.es.js",
+            "require": "./dist/photo-note.umd.js"
+        },
+        "./PhotoNote": {
+            "import": "./dist/photo-note.es.js",
+            "require": "./dist/photo-note.umd.js"
+        },
+        "./dist/photo-note.css": "./dist/photo-note.css"
+    },
+    "files": [
+        "dist",
+        "!node_modules"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "publish-package": "dotenv npm publish",
+        "publish-beta": "dotenv -- npm publish --tag beta",
+        "create-beta": "./scripts/create-beta.sh"
+    },
+    "keywords": [
+        "vue",
+        "annotation",
+        "image",
+        "notes",
+        "cubicasa"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/cubicasa/cc-photo-note.git"
+    },
+    "bugs": {
+        "url": "https://github.com/cubicasa/cc-photo-note/issues"
+    },
+    "homepage": "https://github.com/cubicasa/cc-photo-note#readme",
+    "peerDependencies": {
+        "@element-plus/icons-vue": "^2.x.x",
+        "element-plus": "^2.x.x",
+        "vue": "^3.0.0"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^4.x.x",
+        "dayjs": "1.11.18",
+        "dotenv-cli": "8.0.0",
+        "sass": "1.69.0",
+        "vite": "^4.x.x",
+        "vue": "^3.x.x"
+    },
+    "dependencies": {
+        "@element-plus/icons-vue": "^2.x.x",
+        "element-plus": "^2.14.1"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "restricted"
+    },
+    "packageManager": "yarn@4.7.0"
+}

@@ -1,0 +1,315 @@
+// Import Element Plus styles
+@import 'element-plus/dist/index.css';
+
+// Tooltip styles - ensure they're properly scoped but accessible
+.el-popper.note-tooltip {
+  padding: 8px !important;
+  max-width: 240px !important;
+  
+  .tooltip-content {
+    .tooltip-author {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .tooltip-text {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 14px;
+      color: white;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+// Base styles
+.photo-note {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .image-container {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .image-wrapper {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    max-height: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .image-interactive-wrapper {
+      display: flex;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+
+      .image {
+        display: inline-block;   /* shrink-wrap around the img */
+        cursor: crosshair;
+        user-select: none;
+
+        img {
+          display: block;          /* remove baseline gap */
+          max-height: var(--max-height, 500px); /* use prop value or fallback to 500px */
+          height: auto;            /* keep aspect ratio */
+          width: auto;             /* let browser calculate width */
+          max-width: 100%;         /* responsive layout support */
+        }
+
+        // Landscape images (width > height): constrain by width
+        &.landscape {
+          max-width: 100%;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+
+          // Target the actual img element
+          img {
+            max-width: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+          }
+
+          // Target Element Plus internal wrapper
+          .el-image__inner {
+            max-width: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+          }
+        }
+
+        // Portrait images (height > width): constrain by height
+        &.portrait {
+          max-height: 100%;
+          height: 100%;
+          width: auto;
+          object-fit: contain;
+
+          // Target the actual img element
+          img {
+            max-height: 100% !important;
+            height: 100% !important;
+            width: auto !important;
+            object-fit: contain;
+          }
+
+          // Target Element Plus internal wrapper
+          .el-image__inner {
+            max-height: 100% !important;
+            height: 100% !important;
+            width: auto !important;
+            object-fit: contain;
+          }
+        }
+      }
+
+      // Slot canvas styles - for when no image is provided
+      .slot-canvas {
+        display: block;          /* fill parent container properly */
+        position: relative;
+        max-height: var(--max-height, 500px); /* respect maxHeight prop */
+        max-width: 100%;         /* responsive layout support */
+        width: 100%;             /* fill container width */
+        height: 100%;            /* fill container height */
+
+        .default-canvas {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: auto;
+          height: auto;
+          min-height: 300px;
+          min-width: 300px;        /* ensure minimum width for interaction */
+          background-color: #f5f5f5;
+          border: 2px dashed #ccc;
+          border-radius: 8px;
+          color: #666;
+          font-family: 'Work Sans', sans-serif;
+
+          p {
+            margin: 0;
+            text-align: center;
+            padding: 20px;          /* add some padding for better appearance */
+          }
+        }
+
+        // Handle slot content that might be images or other elements
+        :deep(img),
+        :deep(svg) {
+          display: block;          /* remove baseline gap */
+          max-height: var(--max-height, 500px);
+          height: auto;            /* keep aspect ratio */
+          width: 100%;             /* fill container width */
+          max-width: 100%;         /* responsive layout support */
+        }
+
+        // Landscape slot content (width > height): constrain by width
+        &.landscape {
+          :deep(img),
+          :deep(svg) {
+            max-width: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+          }
+        }
+
+        // Portrait slot content (height > width): constrain by height
+        &.portrait {
+          :deep(img),
+          :deep(svg) {
+            max-height: 100% !important;
+            height: 100% !important;
+            width: auto !important;
+            object-fit: contain;
+          }
+        }
+      }
+    }
+  }
+
+  .selection-box {
+    position: absolute;
+    border: 2px dashed #1890ff;
+    background-color: rgba(24, 144, 255, 0.1);
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  .note-box {
+    border: 2px dashed transparent;
+    background-color: transparent;
+    position: absolute;
+    pointer-events: all;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+
+    &:hover, &.hovered, &.highlighted {
+      border: 2px dashed #52c41a;
+      background-color: rgba(82, 196, 26, 0.15);
+    }
+
+    &:hover,
+    &.hovered {
+      border-color: #40a9ff;
+      background-color: rgba(24, 144, 255, 0.2);
+      z-index: 11;
+      opacity: 1;
+    }
+
+    &.highlighted {
+      border-color: #52c41a;
+      background-color: rgba(82, 196, 26, 0.15);
+      z-index: 12;
+      opacity: 1;
+    }
+  }
+
+  .image-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f5f7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+
+    .loading-spinner {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .floating-input-container {
+    position: absolute;
+    width: 240px;
+    z-index: 100;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    padding: 12px;
+
+    .floating-input-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  }
+}
+
+.photo-note__image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.photo-note__selection {
+  position: absolute;
+  border: 2px solid #409EFF;
+  background-color: rgba(64, 158, 255, 0.1);
+  cursor: move;
+}
+
+.photo-note__pin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #409EFF;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.photo-note__notes-section {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #EBEEF5;
+  border-radius: 4px;
+}
+
+.photo-note__note-item {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #EBEEF5;
+}
+
+.photo-note__note-item:last-child {
+  border-bottom: none;
+} 
