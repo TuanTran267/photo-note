@@ -25,7 +25,12 @@ A Vue 3 component for adding interactive annotations to images. This component p
 
 ## Changelog
 
-### v1.1.0 (Latest)
+### Unreleased
+- **Type definitions are now published** with the package (previously `types` pointed at a file that was never shipped) and describe the real note shape (`dimensions` object), props, events and exposed methods
+- Fixed the wrong note being highlighted when `visibleTypes` filters notes
+- Editing a note no longer emits an empty text; the edit text is now trimmed. The `submit` payload shapes are unchanged and now documented
+
+### v1.1.0
 - **Support for non-image slot content** - when `imageUrl` is omitted, the component renders a default slot instead, so you can pass arbitrary markup (e.g. an inline SVG floor plan) and still get drag-to-select annotations
 - **Orientation detection for slot content** - since slotted content (unlike `<img>`) has no `naturalWidth`/`naturalHeight`, orientation now falls back to an SVG `viewBox`, a nested `<img>`, or the rendered bounding box, in that order
 - Slot content (and images) now fill the container width instead of shrink-wrapping, keeping annotation coordinates aligned with the rendered content
@@ -218,9 +223,21 @@ const photoNoteRef = ref() as any; // When TypeScript can't infer complex compon
 
 | Event | Payload | Description |
 |-------|---------|-------------|
-| submit | Array | Emitted when notes are submitted |
+| submit | `Note[]` \| `string` | Creating a note: the full notes array with the new note appended. Editing a note (`editMode.isEditing`): only the new, trimmed text — apply it to the note at `selectedNote` yourself. Empty edits are not emitted |
 | cancel | - | Emitted when annotation is cancelled |
-| box-click | Number | Emitted when a note box is clicked |
+| box-click | Number | Emitted when a note box is clicked; the index is into the full `notes` array, even when `visibleTypes` filters some out |
+
+```ts
+const handleNoteSubmit = (payload: Note[] | string) => {
+  if (typeof payload === 'string') {
+    notes.value[selectedNote.value!] = { ...notes.value[selectedNote.value!], text: payload };
+  } else {
+    notes.value = payload;
+  }
+};
+```
+
+Types (`Note`, `Author`, `PhotoNoteProps`, `PhotoNoteSubmitPayload`, …) are exported from the package: `import type { Note } from '@cubicasa/cc-photo-note'`.
 
 ## Note Object Structure
 

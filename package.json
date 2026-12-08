@@ -10,10 +10,12 @@
     "style": "./dist/photo-note.css",
     "exports": {
         ".": {
+            "types": "./src/types/index.d.ts",
             "import": "./dist/photo-note.es.js",
             "require": "./dist/photo-note.umd.js"
         },
         "./PhotoNote": {
+            "types": "./src/types/index.d.ts",
             "import": "./dist/photo-note.es.js",
             "require": "./dist/photo-note.umd.js"
         },
@@ -21,6 +23,7 @@
     },
     "files": [
         "dist",
+        "src/types/index.d.ts",
         "!node_modules"
     ],
     "scripts": {

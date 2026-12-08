@@ -89,10 +89,10 @@
             <!-- Existing Note Boxes -->
             <div
               v-for="(note, index) in filteredNotes"
-              :key="`box-${index}`"
+              :key="`box-${getOriginalIndex(note)}`"
               class="note-box"
               :class="{
-                'highlighted': selectedNote === index,
+                'highlighted': selectedNote === getOriginalIndex(note),
                 'tooltip-left-edge': isAtLeftEdge(note),
                 'tooltip-right-edge': isAtRightEdge(note),
                 'tooltip-top-edge': isAtTopEdge(note),
@@ -1058,17 +1058,12 @@
    */
   const handleSubmit = () => {
     if (props.editMode.isEditing) {
-      if (props.selectedNote !== null && Array.isArray(props.notes) && props.notes[props.selectedNote]) {
-        // Get the current note being edited
-        const currentNote = props.notes[props.selectedNote];
-        
-        // Simply emit the text - the parent component will handle the update
-        // This prevents duplicate notes
-        emit('submit', inputText.value);
-      } else {
-        // Fallback if there's no selected note
-        emit('submit', inputText.value);
-      }
+      // Edit mode emits only the new text (a string), not the notes array:
+      // the parent owns the note being edited and applies the text itself.
+      // Existing consumers rely on this shape, so keep it stable.
+      const text = inputText.value.trim();
+      if (!text) return; // Don't allow saving an edit as an empty note
+      emit('submit', text);
     } else {
       if (inputText.value.trim() && imageContainer.value) {
         const containerRect = imageContainer.value.getBoundingClientRect();

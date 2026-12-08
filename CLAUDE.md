@@ -31,5 +31,7 @@ There is no test suite, linter, or typecheck script. `scripts/` is gitignored, s
 
 ## Gotchas
 
-- The authoritative `Note` shape is the interface inside `PhotoNote.vue` (with a nested `dimensions` object). `src/types/index.ts` and `src/types/index.d.ts` are stale (flat `x/y/width/height`) even though `package.json` `types` points at `index.d.ts`.
+- `src/types/index.d.ts` is the hand-written public type surface, shipped as-is (it's in `files` and the `types` export condition). It is not generated from the SFC, so update it whenever props, events, the `Note` shape, or `defineExpose` change in `PhotoNote.vue`.
+- `submit` deliberately has two payloads: the full `Note[]` when creating, the trimmed text `string` when editing. Consumers depend on this; changing it is a breaking change.
+- Inside `PhotoNote.vue`, `selectedNote` is the index into the full `notes` array, while `v-for` over `filteredNotes` gives filtered indices — use `getOriginalIndex(note)` to compare.
 - When releasing, bump `version` in `package.json` and add a Changelog entry to `README.md` (the README is the user-facing doc for props/events/CSS variables — update it when the API changes).
